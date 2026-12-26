@@ -7,6 +7,8 @@ It checks for:
 - Suspicious words like "free", "prize", "login"
 - Shortened links like bit.ly
 - IP addresses instead of a domain name
+- The @ trick, like facebook.com@evil.com
+- Arabic suspicious words like اربح and مجانا
 
 ## How to run
 python shield.py
