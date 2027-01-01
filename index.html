@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SudanShield | فاحص الروابط</title>
+<style>
+body{font-family:sans-serif;background:#0d1117;color:#fff;margin:0;padding:20px;text-align:center}
+h1{color:#3fb950}
+input{width:95%;padding:14px;font-size:16px;border-radius:10px;border:1px solid #555;direction:ltr}
+button{margin-top:12px;padding:14px 40px;font-size:18px;background:#238636;color:#fff;border:0;border-radius:10px}
+#r{margin-top:20px;padding:16px;border-radius:10px;display:none;text-align:right;line-height:1.9}
+.safe{background:#12351c}.warn{background:#4a3a08}.danger{background:#4a1212}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<h1>🛡️ SudanShield</h1>
+<p>الصق الرابط المشكوك فيهو، ونفحصو ليك قبل ما تفتحو</p>
+<input id="u" placeholder="https://example.com">
+<br><button onclick="check()">افحص الرابط</button>
+<div id="r"></div>
+<p><small>الفحص بيتم في تلفونك، الرابط ما بيترسل لأي مكان</small></p>
+<script>
+function check(){
+let s=document.getElementById('u').value.trim();
+let r=document.getElementById('r');r.style.display='block';
+if(!s){r.className='warn';r.innerHTML='الصق رابط أول';return}
+if(!s.includes('://'))s='https://'+s;
+let url;try{url=new URL(s)}catch(e){r.className='danger';r.innerHTML='⚠️ ده ما رابط صاح أصلاً، ما تفتحو';return}
+let host=url.hostname.toLowerCase(),full=s.toLowerCase(),score=0,why=[];
+function add(p,m){score+=p;why.push(m)}
+if(url.protocol==='http:')add(25,'الرابط ما مشفر (http)');
+if(['bit.ly','tinyurl.com','t.co','goo.gl','rb.gy','cutt.ly'].some(d=>host===d||host.endsWith('.'+d)))add(30,'رابط مختصر، الوجهة الحقيقية مخفية');
+if(/^\d+\.\d+\.\d+\.\d+$/.test(host))add(35,'بيستعمل رقم IP بدل اسم موقع');
+if(s.includes('@'))add(35,'فيهو علامة @ بتخفي الموقع الحقيقي');
+if(host.includes('xn--'))add(30,'اسم الموقع فيهو حروف مقلدة (Punycode)');
+if(s.length>75)add(10,'الرابط طويل شديد');
+if(host.split('.').length>4)add(15,'فيهو نطاقات فرعية كتيرة');
+if((host.match(/-/g)||[]).length>=3)add(10,'شرطات كتيرة في اسم الموقع');
+if(/\.(xyz|top|click|zip|mov|tk|ml|ga|cf|gq|buzz|work|live)$/.test(host))add(20,'نهاية الموقع مشبوهة');
+['login','verify','secure','account','update','confirm','password','bank','free','prize','winner','gift','bonus','claim','otp','wallet'].forEach(w=>{if(full.includes(w))add(8,'فيهو كلمة بتستعمل في الاحتيال: '+w)});
+['bankak','bok','faisal','whatsapp','facebook','instagram','telegram','google','apple','microsoft','paypal','binance','mtn','sudani','zain'].forEach(b=>{if(host.includes(b)&&!host.endsWith(b+'.com')&&host!==b+'.com'&&!host.endsWith('.'+b+'.com'))add(30,'بيقلد اسم جهة معروفة: '+b)});
+score=Math.min(score,100);
+let head,cls;
+if(score>=50){head='🔴 خطر! ما تفتح الرابط ده';cls='danger'}
+else if(score>=25){head='🟡 مشبوه، خليك حذر شديد';cls='warn'}
+else{head='🟢 ما لقينا علامات خطر واضحة';cls='safe'}
+r.className=cls;
+r.innerHTML='<b>'+head+'</b><br>درجة الخطر: '+score+' من 100<br>الموقع الحقيقي: <span dir="ltr">'+host+'</span>'+(why.length?'<br><br>'+why.map(w=>'• '+w).join('<br>'):'<br>برضو اتأكد بنفسك قبل تدخل أي كلمة سر أو رقم حساب');
+}
+</script>
+</body>
+</html>
