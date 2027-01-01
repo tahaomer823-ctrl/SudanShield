@@ -9,6 +9,8 @@ It checks for:
 - IP addresses instead of a domain name
 - The @ trick, like facebook.com@evil.com
 - Arabic suspicious words like اربح and مجانا
+-  Fake brand names like bankofkhartoum-secure.com
+- Punycode (xn--), very long links, and endings like .xyz
 
 ## How to run
 python shield2.py
