@@ -11,7 +11,7 @@ It checks for:
 - Arabic suspicious words like اربح and مجانا
 
 ## How to run
-python shield.py
+python shield2.py
 ## Example
 Paste link: http://free-prize-login.bit.ly/win
 Danger score: 75
