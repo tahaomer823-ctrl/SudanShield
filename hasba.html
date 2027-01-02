@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة بنكك والكاش</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{font-family:sans-serif;background:#0b3d2e;color:#fff;margin:0;padding:20px}
+.card{background:#fff;color:#111;border-radius:16px;padding:20px;max-width:480px;margin:auto}
+h1{font-size:24px;text-align:center}
+label{font-weight:bold;display:block;margin-top:16px}
+input{width:100%;padding:14px;font-size:20px;border:2px solid #ccc;border-radius:10px;box-sizing:border-box;margin-top:6px}
+.result{background:#e8f5ee;border-radius:12px;padding:16px;margin-top:20px;font-size:20px;line-height:1.9;text-align:center}
+b{color:#0b7a4b}
+small{color:#555}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💵 حاسبة بنكك والكاش</h1>
+
+<label>المبلغ الحترسلو بنكك (جنيه)</label>
+<input id="sent" type="number" inputmode="numeric" placeholder="مثال: 100000">
+
+<label>نسبة الخصم %</label>
+<input id="fee" type="number" inputmode="decimal" placeholder="مثال: 10">
+
+<label>أو: داير تستلم كاش كم؟ (جنيه)</label>
+<input id="want" type="number" inputmode="numeric" placeholder="مثال: 50000">
+
+<div class="result" id="out">اكتب المبلغ ونسبة الخصم 👆</div>
+<p><small>اتأكد من نسبة الخصم من الزول الحيديك الكاش قبل التحويل، النسبة بتختلف من مكان لمكان.</small></p>
+</div>
+
+<script>
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function calc(){
+  const sent=+document.getElementById('sent').value;
+  const fee=+document.getElementById('fee').value;
+  const want=+document.getElementById('want').value;
+  const out=document.getElementById('out');
+  if(!fee && fee!==0){out.innerHTML='اكتب نسبة الخصم 👆';return;}
+  let html='';
+  if(sent>0){
+    const got=sent*(1-fee/100);
+    html+='لو رسلت <b>'+fmt(sent)+'</b> بنكك<br>حتستلم كاش: <b>'+fmt(got)+' جنيه</b><br>الخصم: '+fmt(sent-got)+' جنيه';
+  }
+  if(want>0 && fee<100){
+    const need=want/(1-fee/100);
+    if(html)html+='<hr>';
+    html+='عشان تستلم <b>'+fmt(want)+'</b> كاش<br>لازم ترسل بنكك: <b>'+fmt(need)+' جنيه</b>';
+  }
+  out.innerHTML=html||'اكتب المبلغ ونسبة الخصم 👆';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+</script>
+</body>
+</html>
