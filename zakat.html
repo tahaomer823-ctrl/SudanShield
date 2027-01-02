@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الزكاة</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{font-family:sans-serif;background:#0b3d2e;color:#fff;margin:0;padding:20px}
+.card{background:#fff;color:#111;border-radius:16px;padding:20px;max-width:480px;margin:auto}
+h1{font-size:24px;text-align:center}
+label{font-weight:bold;display:block;margin-top:16px}
+input{width:100%;padding:14px;font-size:19px;border:2px solid #ccc;border-radius:10px;box-sizing:border-box;margin-top:6px}
+.result{background:#e8f5ee;border-radius:12px;padding:16px;margin-top:20px;font-size:19px;line-height:1.9;text-align:center}
+b{color:#0b7a4b}
+small{color:#555;line-height:1.7;display:block;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🤲 حاسبة الزكاة</h1>
+
+<label>القروش العندك: كاش + بنكك (جنيه)</label>
+<input id="cash" type="number" inputmode="numeric" placeholder="مثال: 5000000">
+
+<label>الدهب العندك (جرام)</label>
+<input id="goldg" type="number" inputmode="decimal" placeholder="مثال: 50">
+
+<label>سعر جرام الدهب اليوم (جنيه)</label>
+<input id="goldp" type="number" inputmode="numeric" placeholder="اسأل الصايغ عن سعر اليوم">
+
+<label>بضاعة التجارة بقيمتها اليوم (جنيه)</label>
+<input id="trade" type="number" inputmode="numeric" placeholder="لو ما عندك خليها فاضية">
+
+<label>ديون عليك حتسددها (جنيه)</label>
+<input id="debt" type="number" inputmode="numeric" placeholder="لو ما عندك خليها فاضية">
+
+<div class="result" id="out">اكتب قروشك وسعر جرام الدهب 👆</div>
+
+<small>النصاب = 85 جرام دهب. لو مالك وصل النصاب وعدى عليهو حول كامل (سنة هجرية)، الزكاة 2.5% يعني ربع العشر. دي حاسبة مساعدة، ولو حالتك خاصة اسأل شيخ تثق فيهو.</small>
+</div>
+
+<script>
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const v=id=>+document.getElementById(id).value||0;
+function calc(){
+  const out=document.getElementById('out');
+  const goldPrice=v('goldp');
+  if(!goldPrice){out.innerHTML='اكتب سعر جرام الدهب اليوم 👆<br>عشان نعرف النصاب';return;}
+  const nisab=85*goldPrice;
+  const total=v('cash')+(v('goldg')*goldPrice)+v('trade')-v('debt');
+  let html='النصاب اليوم: <b>'+fmt(nisab)+' جنيه</b><br>';
+  html+='مالك الخاضع للزكاة: <b>'+fmt(Math.max(total,0))+' جنيه</b><br>';
+  if(total>=nisab){
+    html+='✅ مالك وصل النصاب<br>زكاتك: <b>'+fmt(total*0.025)+' جنيه</b>';
+  }else{
+    html+='مالك لسه ما وصل النصاب<br>ما عليك زكاة مال هسي';
+  }
+  out.innerHTML=html;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+</script>
+</body>
+</html>
